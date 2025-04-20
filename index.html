@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>精美卡片设计工具</title>
+    <link rel="stylesheet" href="styles.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1><i class="fas fa-paint-brush"></i> 精美卡片设计工具</h1>
+            <p><i class="fas fa-upload"></i> 上传图片或输入文本，自定义样式，生成精美卡片</p>
+        </header>
+
+        <main>
+            <div class="editor-container">
+                <div class="editor-panel">
+                    <h2>内容设置</h2>
+                    <div class="input-group">
+                        <label for="image-upload">上传图片：</label>
+                        <input type="file" id="image-upload" accept="image/*">
+                    </div>
+                    <div class="input-group">
+                        <label for="text-input">输入文本：</label>
+                        <textarea id="text-input" placeholder="在此输入您想展示的文本..."></textarea>
+                    </div>
+
+                    <h2>样式设置</h2>
+                    <div class="input-group">
+                        <label for="border-radius">圆角大小：</label>
+                        <input type="range" id="border-radius" min="0" max="50" value="10">
+                        <span id="border-radius-value">10px</span>
+                    </div>
+                    <div class="input-group">
+                        <label for="background-color">背景颜色：</label>
+                        <input type="color" id="background-color" value="#ffffff">
+                    </div>
+                    <div class="input-group">
+                        <label for="text-color">文本颜色：</label>
+                        <input type="color" id="text-color" value="#000000">
+                    </div>
+                    <div class="input-group">
+                        <label for="shadow-size">阴影大小：</label>
+                        <input type="range" id="shadow-size" min="0" max="20" value="5">
+                        <span id="shadow-size-value">5px</span>
+                    </div>
+                    <div class="input-group">
+                        <label for="card-width">卡片宽度：</label>
+                        <input type="range" id="card-width" min="200" max="800" value="400">
+                        <span id="card-width-value">400px</span>
+                    </div>
+                    <div class="input-group">
+                        <label for="card-height">卡片高度：</label>
+                        <input type="range" id="card-height" min="200" max="800" value="300">
+                        <span id="card-height-value">300px</span>
+                    </div>
+
+                    <button id="generate-btn">生成卡片</button>
+                </div>
+
+                <div class="preview-container">
+                    <h2>卡片预览</h2>
+                    <div id="card-preview">
+                        <div id="preview-image-container">
+                            <img id="preview-image" src="" alt="">
+                        </div>
+                        <p id="preview-text"></p>
+                    </div>
+                    <button id="download-btn" disabled>下载卡片</button>
+                </div>
+            </div>
+        </main>
+
+        <footer>
+            <p> 2025 精美卡片设计工具 - 让创意更简单</p>
+        </footer>
+    </div>
+
+    <script src="https://html2canvas.hertzen.com/dist/html2canvas.min.js"></script>
+    <script src="script.js"></script>
+</body>
+</html>
