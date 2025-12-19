@@ -1,4 +1,32 @@
 document.addEventListener('DOMContentLoaded', function() {
+    // 定义主题数据
+    const themes = {
+        'dark-geek': {
+            backgroundColor: '#1a1a2e',
+            textColor: '#00ff41',
+            borderRadius: 20,
+            shadowSize: 15,
+            cardWidth: 450,
+            cardHeight: 350
+        },
+        'fresh-natural': {
+            backgroundColor: '#e8f5e8',
+            textColor: '#2e7d32',
+            borderRadius: 25,
+            shadowSize: 8,
+            cardWidth: 420,
+            cardHeight: 320
+        },
+        'business-simple': {
+            backgroundColor: '#ffffff',
+            textColor: '#212121',
+            borderRadius: 8,
+            shadowSize: 4,
+            cardWidth: 500,
+            cardHeight: 300
+        }
+    };
+
     // 获取DOM元素
     const imageUpload = document.getElementById('image-upload');
     const textInput = document.getElementById('text-input');
@@ -21,6 +49,36 @@ document.addEventListener('DOMContentLoaded', function() {
     // 初始化预览卡片
     updateCardPreview();
 
+    // 主题切换函数
+    function applyTheme(themeName) {
+        const theme = themes[themeName];
+        if (!theme) return;
+
+        // 更新样式控制面板的控件值
+        backgroundColor.value = theme.backgroundColor;
+        textColor.value = theme.textColor;
+        borderRadius.value = theme.borderRadius;
+        shadowSize.value = theme.shadowSize;
+        cardWidth.value = theme.cardWidth;
+        cardHeight.value = theme.cardHeight;
+
+        // 更新控件显示值
+        borderRadiusValue.textContent = `${theme.borderRadius}px`;
+        shadowSizeValue.textContent = `${theme.shadowSize}px`;
+        cardWidthValue.textContent = `${theme.cardWidth}px`;
+        cardHeightValue.textContent = `${theme.cardHeight}px`;
+
+        // 更新卡片预览样式
+        cardPreview.style.backgroundColor = theme.backgroundColor;
+        previewText.style.color = theme.textColor;
+        cardPreview.style.borderRadius = `${theme.borderRadius}px`;
+        cardPreview.style.boxShadow = `0 ${theme.shadowSize}px ${theme.shadowSize * 2}px rgba(0, 0, 0, 0.1)`;
+        cardPreview.style.width = `${theme.cardWidth}px`;
+        cardPreview.style.height = `${theme.cardHeight}px`;
+
+        updateCardPreview();
+    }
+
     // 事件监听器
     imageUpload.addEventListener('change', handleImageUpload);
     textInput.addEventListener('input', updatePreviewText);
@@ -32,6 +90,14 @@ document.addEventListener('DOMContentLoaded', function() {
     cardHeight.addEventListener('input', updateCardHeight);
     generateBtn.addEventListener('click', generateCard);
     downloadBtn.addEventListener('click', downloadCard);
+
+    // 主题按钮事件监听器
+    document.querySelectorAll('.theme-btn').forEach(btn => {
+        btn.addEventListener('click', function() {
+            const themeName = this.getAttribute('data-theme');
+            applyTheme(themeName);
+        });
+    });
 
     // 处理图片上传
     function handleImageUpload(e) {
