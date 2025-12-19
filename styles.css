@@ -169,6 +169,38 @@ input[type="color"]:hover {
     transform: scale(1.05);
 }
 
+.theme-buttons {
+    display: flex;
+    gap: 10px;
+    flex-wrap: wrap;
+    margin-top: 10px;
+}
+
+.theme-btn {
+    flex: 1;
+    min-width: 100px;
+    background-color: #f0f4f8;
+    color: #333;
+    border: 2px solid #e0e6ed;
+    padding: 10px 16px;
+    border-radius: 6px;
+    cursor: pointer;
+    font-size: 0.9rem;
+    font-weight: 500;
+    transition: all 0.3s ease;
+}
+
+.theme-btn:hover {
+    background-color: #1a73e8;
+    color: white;
+    border-color: #1a73e8;
+    transform: translateY(-2px);
+}
+
+.theme-btn:active {
+    transform: translateY(0);
+}
+
 button {
     background-color: #1a73e8;
     color: white;
